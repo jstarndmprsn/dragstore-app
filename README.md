@@ -10,13 +10,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jstarndmprsn/dragstore-app/releases/download/v2.2.0/DragStore-2.2.0.dmg">
+  <a href="https://github.com/jstarndmprsn/dragstore-app/releases/download/v2.3.0/DragStore-2.3.0.dmg">
     <img src="download-macos.svg" alt="Download DragStore for macOS" height="64">
   </a>
 </p>
 
 <p align="center">
-  <sub>Version 2.2.0 · macOS 14 Sonoma or later · Apple silicon and Intel ·
+  <sub>Version 2.3.0 · macOS 14 Sonoma or later · Apple silicon and Intel ·
   <a href="https://github.com/jstarndmprsn/dragstore-app/releases">All releases</a></sub>
 </p>
 
@@ -26,7 +26,10 @@
 > DragStore is not from the App Store, so macOS blocks it the first time you open it. Open **"How to install.txt"** in the DMG: it shows the one-time steps for your macOS version. The same steps are also [below](#install).
 
 <p align="center">
-  <img src="docs/popover.png" width="380" alt="The DragStore window under the menu bar, showing a folder with files, a drop zone and an Auto sort zone">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/popover-dark.png">
+    <img src="docs/popover.png" width="820" alt="The DragStore window under the menu bar: a list of files and folders with a slim drop bar below it">
+  </picture>
 </p>
 
 ## How it works
@@ -36,36 +39,55 @@ DragStore lives in the menu bar. Click its icon (or press your keyboard shortcut
 - **Drag in** files or whole folders from Finder or your desktop, and they are uploaded to the folder you are looking at.
 - **Drag out** a file into Finder, onto your desktop or into another app, and it is saved right there.
 
+The bar at the bottom stays slim until you need it: it opens as soon as you drag a file, and shows your uploads while they run.
+
 <p align="center">
-  <img src="docs/drag-and-drop.png" width="720" alt="A Finder window next to DragStore: an arrow shows a file dragged into the drop zone to upload, another shows a file dragged out to Finder to save it">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/drag-and-drop-dark.png">
+    <img src="docs/drag-and-drop.png" width="820" alt="An arrow shows a file dragged from the desktop into the open drop bar to upload it, another shows a file dragged out of the list onto the desktop to save it">
+  </picture>
 </p>
 
 ## Features
 
+- **At home on your Mac.** Liquid Glass on macOS 26 and later, in light and dark. Search, menus and forms open right inside the window.
 - **Google Drive or a local folder.** Use your Google Drive, a folder on your Mac, or both, and switch in one click. The local folder works without any account.
 - **Works like the Finder.** Click to select, double-click to open, hold a file over a folder to spring it open, ⌘C / ⌘X / ⌘V, move, rename, duplicate, Quick Look preview, search and sorting.
-- **Uploads you stay in control of.** Progress shows under the menu-bar icon, every upload can be cancelled, and for duplicates you choose *Replace* or *Keep both*.
+- **Uploads you stay in control of.** Progress shows in the drop bar and under the menu-bar icon, every upload can be cancelled, and for duplicates you choose *Replace* or *Keep both*.
 - **Share from the menu bar.** Change who can see a Drive file or folder without opening the browser.
 - **Smart Folders\*.** Drop a file on *Auto sort* and DragStore suggests the folder it belongs in (see below).
 - **Shortcuts, Siri and Spotlight.** Actions to open DragStore, upload files and auto-sort files\*.
-- **Hands-on setup.** A short tutorial with sample files shows you everything. Nothing real is touched.
-- **Make it yours.** Eight accent colours, a global keyboard shortcut, launch at login, English and German.
+- **Make it yours.** Eight accent colors, a global keyboard shortcut, open at login, English and German.
 - **Automatic updates.** DragStore tells you when a new version is ready.
 
 ## Smart Folders\*
 
-<img src="docs/smart-folders.png" width="320" align="right" alt="Smart folders settings: Apple Intelligence is ready, Invoices and Photos are turned on as smart folders">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/smart-folders-dark.png">
+    <img src="docs/smart-folders.png" width="820" alt="Auto sort suggests the folder Invoices for the file Invoice_March.pdf, with a button to confirm and one to cancel">
+  </picture>
+</p>
 
 Pick the folders you want DragStore to sort into. When you drop a file on **Auto sort**, DragStore reads a little of it (text, PDF text, or what is in a picture) and suggests the best folder. You confirm every file.
 
 - Runs **on your Mac** with Apple Intelligence. No file content leaves your Mac.
 - Knows file types: photos, spreadsheets, audio, code, installers and more go where they belong.
 - Suggests a **new folder** when nothing fits.
-- Can learn which folders you use for which file types (optional, can be reset).
-
-<br clear="right">
+- Learns from your corrections, and from file types and similar file names (optional, can be reset).
 
 \* *requires macOS 26 or later and a Mac with an Apple Chip*
+
+## Setup
+
+The setup takes a minute. Every step comes with a practice window, so you can try things with sample files before you touch your own. You can see it again any time in **Settings → Support**.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/setup-dark.png">
+    <img src="docs/setup.png" width="760" alt="The setup: the steps on the left, a practice window on the right with a file being dragged into it">
+  </picture>
+</p>
 
 ## Install
 

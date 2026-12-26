@@ -6,12 +6,22 @@
   <title>Privacy Policy · DragStore</title>
   <style>
     :root {
-      --bg: #e7e7ea;
+      color-scheme: light dark;
+      --bg: #f2f2f4;
       --card: #ffffff;
-      --text: #1f2230;
-      --muted: #5b5f70;
-      --accent: #6366f1;
-      --border: #e2e2e8;
+      --text: #1d1d1f;
+      --body: #333336;
+      --track: #e2e2e5;
+      --thumb: #ffffff;
+      --muted: #64646b;
+      --accent: #0068d9;
+      --border: #e4e4e8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1e; --card: #28282b; --text: #f5f5f7; --body: #dcdce0; --muted: #a1a1a8;
+        --accent: #4da3ff; --border: #3a3a3d; --track: #3a3a3d; --thumb: #5c5c61;
+      }
     }
     * { box-sizing: border-box; }
     body {
@@ -36,26 +46,25 @@
     .brand .titles .app { font-weight: 700; font-size: 18px; }
     .brand .titles .sub { font-size: 13px; color: var(--muted); }
     .lang {
-      display: inline-flex; background: #d9d9df; border-radius: 999px; padding: 3px;
+      display: inline-flex; background: var(--track); border-radius: 999px; padding: 3px;
     }
     .lang button {
       border: 0; background: transparent; color: var(--muted);
       font: inherit; font-size: 13px; font-weight: 600;
       padding: 5px 14px; border-radius: 999px; cursor: pointer;
     }
-    .lang button.active { background: #fff; color: var(--accent); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+    .lang button.active { background: var(--thumb); color: var(--text); }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 36px 40px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.06);
-    }
+          }
     h1 { font-size: 26px; margin: 0 0 6px; }
     .updated { color: var(--muted); font-size: 13px; margin: 0 0 26px; }
     h2 { font-size: 17px; margin: 30px 0 8px; }
-    p, li { color: #303446; font-size: 15px; }
+    p, li { color: var(--body); font-size: 15px; }
     ul { padding-left: 20px; }
     a { color: var(--accent); }
-    code { background: #f1f1f5; padding: 1px 5px; border-radius: 5px; font-size: 13px; }
+    code { background: var(--track); padding: 1px 5px; border-radius: 5px; font-size: 13px; }
     .note { color: var(--muted); font-size: 13px; }
     @media (max-width: 560px) { .card { padding: 26px 20px; } }
   </style>
@@ -81,7 +90,7 @@
       <!-- ============ ENGLISH ============ -->
       <section id="content-en">
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: 6 October 2026</p>
+        <p class="updated">Last updated: 26 December 2026</p>
 
         <p>DragStore (“the App”, “we”, “us”) is a native desktop application for macOS
         developed by <strong>Jakob Weczerek</strong> (“the Developer”). This policy explains
@@ -92,7 +101,8 @@
         operate any servers, backend, or database, and we do <strong>not</strong> collect, receive,
         transmit, or have any access to your data. All tokens, account information, file metadata,
         and any downloaded content remain <strong>only on your Apple device</strong>. The App
-        communicates <strong>directly and only</strong> with Google’s official APIs.</p>
+        communicates <strong>directly</strong> with Google’s official services and, to look for
+        updates, with GitHub (see section 8), and with <strong>no one else</strong>.</p>
 
         <h2>2. Data the App accesses</h2>
         <p>When you connect a Google account, the App requests the following, solely to provide its
@@ -108,15 +118,25 @@
           create/upload, move, rename, delete, and set sharing permissions you choose. It can also
           read your account’s storage usage to optionally display a storage indicator.</li>
           <li><strong>Adding files from Drive (Google Picker):</strong> to let you choose files, the
-          App opens Google’s File Picker in your web browser through a temporary page that is
-          served <strong>only on your own Mac</strong> (<code>127.0.0.1</code>, not reachable from
-          other devices). Your Google access token is used in that page only to talk to Google, and
-          the page stops as soon as you are done.</li>
+          App opens Google’s File Picker in a Google sign-in window (the secure web sign-in built into
+          macOS, the same one used to connect your account). Google then tells the App only
+          <strong>which files and folders you chose</strong>. The short-lived access token Google
+          issues for this is used only to read those items’ names and types and is not stored.
+          If that window can’t be used, the App instead opens the File Picker in your web browser
+          through a temporary page that is served <strong>only on your own Mac</strong>
+          (<code>127.0.0.1</code>, not reachable from other devices). Your Google access token is
+          used in that page only to talk to Google. As soon as you are done, the page stops and the App
+          closes it again.</li>
+          <li><strong>Clock check during setup:</strong> signing in to Google fails if your Mac’s clock
+          is wrong. When the setup opens, the App therefore asks a Google server for the current time.
+          The request contains no account or file data, but as with any internet request Google receives
+          your <strong>IP address</strong>. The legal basis is our legitimate interest in a sign-in that
+          works (Art. 6(1)(f) GDPR).</li>
           <li><strong>Local folder mode:</strong> you may use a folder from Finder instead of Google
           Drive. In that mode no Google account or Google data is involved.</li>
           <li><strong>Smart Folders (on-device AI):</strong> if you enable the optional auto-sort
           feature, the App reads a small excerpt of a file you drop — its text, PDF text, or, for
-          images, recognized text and general scene labels — to decide which of your folders fits
+          images, recognized text, general scene labels and, on macOS 27 or later, the picture itself — to decide which of your folders fits
           best. This analysis runs <strong>entirely on your Mac</strong> via Apple’s on-device
           intelligence; no file content, excerpt, or result is ever sent to us or any third party.</li>
           <li><strong>Shortcuts, Siri and Spotlight:</strong> if you use DragStore’s actions there,
@@ -145,12 +165,15 @@
           macOS user defaults.</li>
           <li><strong>Smart Folders data</strong> — which folders you chose for auto sort, their
           optional context notes, and (if enabled) which folders you tend to sort each file type
-          into — is stored in your local macOS user defaults. Learning can be turned off and reset
-          in the App.</li>
+          and similarly named files into — is stored in your local macOS user defaults. Words from
+          file names are kept only as one-way hashes, never as readable text. Learning can be turned
+          off and reset in the App.</li>
           <li><strong>Optional setup file:</strong> if you enable it, the App saves your Smart
           Folders setup to a single, clearly-named file (“DragStore Auto-Sort.json”) in your own
-          Google Drive or a local folder you choose, so it can follow you to another Mac. You can
-          optionally encrypt it; it stays in your own storage.</li>
+          Google Drive or a local folder you choose, so it can follow you to another Mac. If learning
+          is turned on, the file also contains what the App has learned (the counts described above,
+          with file-name words only as hashes). You can optionally encrypt it; it stays in your own
+          storage.</li>
         </ul>
         <p>We keep no copy of any of this, because we run no servers.</p>
 
@@ -177,19 +200,21 @@
 
         <h2>8. Automatic updates</h2>
         <p>The App can check for new versions using <strong>Sparkle</strong>. When it does, it
-        contacts the update feed hosted on <strong>GitHub Pages</strong>, which processes your
-        <strong>IP address</strong>. Optionally — and only if you agree when asked — Sparkle may
-        send <strong>anonymous</strong> system information (e.g. your macOS and app version) to help
-        prioritize fixes. The legal basis is our legitimate interest in keeping the App up to date
-        and secure (Art. 6(1)(f) GDPR); the optional profile is based on your consent
-        (Art. 6(1)(a) GDPR). You can disable update checks in the App’s settings.</p>
+        contacts the update feed hosted on <strong>GitHub Pages</strong> and, if you install an update,
+        downloads it from GitHub (GitHub, Inc., USA). GitHub then processes your
+        <strong>IP address</strong>; the request also names the App and its version. <strong>No</strong>
+        profile of your Mac is sent. The legal basis is our legitimate interest in keeping the App up to
+        date and secure (Art. 6(1)(f) GDPR). You can turn off automatic update checks in the App’s
+        settings.</p>
 
         <h2>9. Your choices</h2>
         <ul>
           <li>Sign out inside the App at any time (this removes the stored tokens).</li>
           <li>Revoke access at any time at
           <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
-          <li>Delete the App to remove its locally stored settings and temporary files.</li>
+          <li>To remove everything the App stored on your Mac, choose <strong>Settings → Start over</strong>
+          in the App, then quit and delete it. Deleting the App alone leaves its settings and sign-in
+          behind. Your files and the optional setup file stay where they are until you delete them.</li>
         </ul>
 
         <h2>10. Your rights</h2>
@@ -215,7 +240,7 @@
       <!-- ============ DEUTSCH ============ -->
       <section id="content-de" hidden>
         <h1>Datenschutzerklärung</h1>
-        <p class="updated">Stand: 6. Oktober 2026</p>
+        <p class="updated">Stand: 26. Dezember 2026</p>
 
         <p>DragStore („die App“, „wir“) ist eine native Desktop-Anwendung für macOS, entwickelt von
         <strong>Jakob Weczerek</strong> („der Anbieter“). Diese Erklärung beschreibt, auf welche Daten
@@ -226,8 +251,8 @@
         Server, kein Backend und keine Datenbank und wir erheben, empfangen oder verarbeiten
         <strong>keine</strong> deiner Daten. Alle Token, Kontoinformationen, Datei-Metadaten und
         heruntergeladenen Inhalte verbleiben <strong>ausschließlich auf deinem Apple-Gerät</strong>.
-        Die App kommuniziert <strong>direkt und ausschließlich</strong> mit den offiziellen
-        Google-APIs.</p>
+        Die App kommuniziert <strong>direkt</strong> mit den offiziellen Diensten von Google und, um nach
+        Updates zu suchen, mit GitHub (siehe Abschnitt 8), und mit <strong>niemandem sonst</strong>.</p>
 
         <h2>2. Welche Daten die App verarbeitet</h2>
         <p>Wenn du ein Google-Konto verbindest, fragt die App – nur zur Bereitstellung ihrer
@@ -244,15 +269,27 @@
           löschen und von dir gewählte Freigaben setzen. Sie kann außerdem die Speicherbelegung
           deines Kontos lesen, um optional eine Speicheranzeige darzustellen.</li>
           <li><strong>Hinzufügen aus Drive (Google Picker):</strong> Damit du Dateien auswählen
-          kannst, öffnet die App Googles Dateiauswahl in deinem Webbrowser über eine temporäre Seite,
-          die <strong>nur auf deinem eigenen Mac</strong> bereitgestellt wird (<code>127.0.0.1</code>,
-          von anderen Geräten nicht erreichbar). Dein Google-Zugriffstoken wird dort ausschließlich
-          für die Kommunikation mit Google verwendet; die Seite wird beendet, sobald du fertig bist.</li>
+          kannst, öffnet die App Googles Dateiauswahl in einem Google-Anmeldefenster (der sicheren
+          Web-Anmeldung von macOS, dieselbe wie beim Verbinden deines Kontos). Google teilt der App
+          danach nur mit, <strong>welche Dateien und Ordner du ausgewählt hast</strong>. Das
+          kurzlebige Zugriffstoken, das Google dafür ausstellt, dient nur dazu, Namen und Typ dieser
+          Objekte zu lesen, und wird nicht gespeichert. Falls dieses Fenster nicht genutzt werden
+          kann, öffnet die App die Dateiauswahl stattdessen in deinem Webbrowser über eine temporäre
+          Seite, die <strong>nur auf deinem eigenen Mac</strong> bereitgestellt wird
+          (<code>127.0.0.1</code>, von anderen Geräten nicht erreichbar). Dein Google-Zugriffstoken
+          wird dort ausschließlich für die Kommunikation mit Google verwendet. Sobald du fertig bist,
+          wird die Seite beendet und die App schließt sie wieder.</li>
+          <li><strong>Uhrzeit-Prüfung bei der Einrichtung:</strong> Die Google-Anmeldung schlägt fehl,
+          wenn die Uhr deines Macs falsch geht. Beim Öffnen der Einrichtung fragt die App deshalb einen
+          Google-Server nach der aktuellen Uhrzeit. Die Anfrage enthält keine Konto- oder Dateidaten,
+          Google erhält dabei aber, wie bei jeder Internetanfrage, deine <strong>IP-Adresse</strong>.
+          Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden Anmeldung
+          (Art. 6 Abs. 1 lit. f DSGVO).</li>
           <li><strong>Lokaler-Ordner-Modus:</strong> Du kannst statt Google Drive einen Finder-Ordner
           verwenden. In diesem Modus werden keinerlei Google-Daten verarbeitet.</li>
           <li><strong>Intelligente Ordner (lokale KI):</strong> Wenn du die optionale
           Auto-Sortierung aktivierst, liest die App einen kleinen Ausschnitt einer abgelegten Datei –
-          ihren Text, PDF-Text oder, bei Bildern, erkannten Text und grobe Bildinhalts-Labels –, um
+          ihren Text, PDF-Text oder, bei Bildern, erkannten Text, grobe Bildinhalts-Labels und ab macOS 27 das Bild selbst –, um
           den passendsten deiner Ordner zu bestimmen. Diese Analyse läuft <strong>vollständig auf
           deinem Mac</strong> über Apples geräteinterne KI; kein Dateiinhalt, Ausschnitt oder Ergebnis
           wird an uns oder Dritte gesendet.</li>
@@ -284,13 +321,16 @@
           den lokalen macOS-Benutzereinstellungen.</li>
           <li><strong>Daten der Intelligenten Ordner</strong> – welche Ordner du für die
           Auto-Sortierung gewählt hast, deren optionale Kontextnotizen und (falls aktiviert) in
-          welche Ordner du welche Dateitypen sortierst – liegen in den lokalen
-          macOS-Benutzereinstellungen. Das Lernen lässt sich in der App abschalten und zurücksetzen.</li>
+          welche Ordner du welche Dateitypen und ähnlich benannte Dateien sortierst – liegen in den
+          lokalen macOS-Benutzereinstellungen. Wörter aus Dateinamen werden dabei nur als
+          Einweg-Hashwerte gespeichert, nie als lesbarer Text. Das Lernen lässt sich in der App
+          abschalten und zurücksetzen.</li>
           <li><strong>Optionale Einrichtungsdatei:</strong> Wenn du sie aktivierst, speichert die App
           deine Einrichtung in einer einzelnen, klar benannten Datei („DragStore Auto-Sort.json“) in
           deinem eigenen Google Drive oder einem lokalen Ordner deiner Wahl, damit sie dir auf einen
-          anderen Mac folgen kann. Du kannst sie optional verschlüsseln; sie bleibt in deinem eigenen
-          Speicher.</li>
+          anderen Mac folgen kann. Ist das Lernen aktiviert, enthält die Datei auch das Gelernte (die
+          oben beschriebenen Zählungen, Wörter aus Dateinamen nur als Hashwerte). Du kannst sie
+          optional verschlüsseln; sie bleibt in deinem eigenen Speicher.</li>
         </ul>
         <p>Wir bewahren davon keine Kopie auf, da wir keine Server betreiben.</p>
 
@@ -318,21 +358,22 @@
 
         <h2>8. Automatische Updates</h2>
         <p>Die App kann über <strong>Sparkle</strong> nach neuen Versionen suchen. Dabei kontaktiert
-        sie den Update-Feed, der auf <strong>GitHub Pages</strong> gehostet wird, wobei deine
-        <strong>IP-Adresse</strong> verarbeitet wird. Optional – und nur mit deiner Zustimmung bei
-        der entsprechenden Abfrage – kann Sparkle <strong>anonyme</strong> Systeminformationen
-        (z. B. deine macOS- und App-Version) senden, um Fehlerbehebungen zu priorisieren.
-        Rechtsgrundlage ist unser berechtigtes Interesse daran, die App aktuell und sicher zu halten
-        (Art. 6 Abs. 1 lit. f DSGVO); das optionale Profil beruht auf deiner Einwilligung
-        (Art. 6 Abs. 1 lit. a DSGVO). Update-Prüfungen kannst du in den Einstellungen der App
-        deaktivieren.</p>
+        sie den Update-Feed, der auf <strong>GitHub Pages</strong> gehostet wird, und lädt ein Update,
+        wenn du es installierst, von GitHub herunter (GitHub, Inc., USA). GitHub verarbeitet dabei deine
+        <strong>IP-Adresse</strong>; die Anfrage nennt außerdem die App und ihre Version. Ein Profil
+        deines Macs wird <strong>nicht</strong> gesendet. Rechtsgrundlage ist unser berechtigtes
+        Interesse daran, die App aktuell und sicher zu halten (Art. 6 Abs. 1 lit. f DSGVO). Die
+        automatische Suche nach Updates kannst du in den Einstellungen der App ausschalten.</p>
 
         <h2>9. Deine Wahlmöglichkeiten</h2>
         <ul>
           <li>Melde dich jederzeit in der App ab (entfernt die gespeicherten Token).</li>
           <li>Widerrufe den Zugriff jederzeit unter
           <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
-          <li>Lösche die App, um lokale Einstellungen und temporäre Dateien zu entfernen.</li>
+          <li>Um alles zu entfernen, was die App auf deinem Mac gespeichert hat, wähle in der App
+          <strong>Einstellungen → Neu beginnen</strong>, beende sie dann und lösche sie. Löschst du nur
+          die App, bleiben ihre Einstellungen und die Anmeldung zurück. Deine Dateien und die optionale
+          Einrichtungsdatei bleiben, wo sie sind, bis du sie löschst.</li>
         </ul>
 
         <h2>10. Deine Rechte</h2>
