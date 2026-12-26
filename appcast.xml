@@ -3,36 +3,38 @@
     <channel>
         <title>DragStore</title>
         <item>
-            <title>2.2.0</title>
-            <pubDate>Fri, 16 Oct 2026 18:39:25 +0200</pubDate>
-            <sparkle:version>6</sparkle:version>
-            <sparkle:shortVersionString>2.2.0</sparkle:shortVersionString>
+            <title>2.3.0</title>
+            <pubDate>Sat, 26 Dec 2026 22:02:20 +0100</pubDate>
+            <sparkle:version>7</sparkle:version>
+            <sparkle:shortVersionString>2.3.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<div style="font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: #222;">
-<h2 style="margin:0 0 6px 0;">DragStore 2.2.0</h2>
-<p style="margin:0 0 12px 0; color:#555;">A new, calmer setup with a hands-on tutorial, and Google Drive that stays on your desktop.</p>
+            <description><![CDATA[<div style="font-family: -apple-system, system-ui, sans-serif; font-size: 13px;">
+<h2 style="margin:0 0 6px 0;">DragStore 2.3.0</h2>
+<p style="margin:0 0 12px 0; opacity:0.75;">A new look for the window and the setup.</p>
 
 <h3 style="margin:14px 0 4px 0;">New</h3>
 <ul style="margin:0 0 10px 18px; padding:0;">
-  <li><b>Redesigned setup:</b> smoother transitions, a progress bar and a Back button.</li>
-  <li><b>Hands-on tutorial:</b> practise dragging files in and out, adding files from Drive and auto sort* with sample files. Nothing real is touched.</li>
-  <li><b>Auto sort looks at images</b>* on macOS 27, so photos and screenshots are sorted more accurately.</li>
+  <li><b>New design:</b> Liquid Glass on macOS 26 and later. Search and menus grow out of their buttons, and the drop area is a slim bar that opens when you drag a file.</li>
+  <li><b>Everything in one place:</b> uploads and messages appear in the drop bar. New folders and sharing open right in the window.</li>
+  <li><b>Folder options:</b> inside a folder, click its name to rename it, share it or set up auto sort*.</li>
+  <li><b>New setup:</b> try every step in a practice window. You can see it again in Settings → Support.</li>
+  <li><b>Add from Google Drive</b> now opens in the Google sign-in window, so it usually needs no browser.</li>
+  <li><b>Auto sort*</b> learns from your corrections and from files with similar names.</li>
 </ul>
 
 <h3 style="margin:14px 0 4px 0;">Bug fixes and improvements</h3>
 <ul style="margin:0 0 10px 18px; padding:0;">
-  <li>"Add from Google Drive" opens on your current desktop, and DragStore comes back with your new files when you're done.</li>
-  <li>Google sign-in no longer jumps to another desktop.</li>
-  <li>Thumbnails stay loaded while you scroll, without using much memory.</li>
-  <li>Setting up smart folders*: existing folders are reused, folders can be removed again, and you see why something didn't work.</li>
-  <li>"Reset DragStore" now starts the setup from the beginning.</li>
-  <li>Fixed cut-off buttons in the Smart Folders settings and text that didn't fit in German.</li>
+  <li>The file picker no longer leaves old 127.0.0.1 tabs behind in browsers such as Dia.</li>
+  <li>When you drag a file onto a folder, you can clearly see where it will go.</li>
+  <li>File size and date are shown together.</li>
+  <li>Several uploads at once are no longer cut off, and progress bars run smoothly.</li>
+  <li>A saved auto-sort setup* is never replaced by an empty one.</li>
 </ul>
 
-<p style="margin:12px 0 0 0; color:#777; font-size: 11px;">* requires macOS 26 or later and a Mac with an Apple Chip</p>
+<p style="margin:12px 0 0 0; opacity:0.6; font-size: 11px;">* requires macOS 26 or later and a Mac with an Apple Chip</p>
 </div>
 ]]></description>
-            <enclosure url="https://github.com/jstarndmprsn/dragstore-app/releases/download/v2.2.0/DragStore-2.2.0.dmg" length="7486205" type="application/octet-stream" sparkle:edSignature="LuE3BRunkHf0/NVIxnOtz52M81E8vj00hkiYuShKl0Qp3q1VX3OIPotiGZqmkHxRjBndHLmZRKzS7INKTR3jAQ=="/>
+            <enclosure url="https://github.com/jstarndmprsn/dragstore-app/releases/download/v2.3.0/DragStore-2.3.0.dmg" length="7585663" type="application/octet-stream" sparkle:edSignature="nZXMxDVMLgI9STFqvZ6KO5zKWyjAK/uc65l7IWmE3sp24Hc2OO6gM1mpwNl3uVvNfC/+Q+qFIyYjK2DUyeilAA=="/>
         </item>
     </channel>
 </rss>
